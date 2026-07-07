@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Booking Bebas</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --panel: #0f1b2d;
+      --accent: #4f8cff;
+      --accent-2: #2de2b8;
+      --text: #f4f7fb;
+      --muted: #8da0bd;
+      --danger: #ff5d7a;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #14233f 60%, #1f3658);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: rgba(15, 27, 45, 0.88);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.24);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+      margin: 0 0 10px;
+    }
+
+    .hero p { color: var(--muted); line-height: 1.7; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79, 140, 255, 0.16);
+      color: #cfe2ff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    form label {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #d7e3f7;
+    }
+
+    form input, form select, form textarea, form button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #16263d;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    form textarea { min-height: 90px; resize: vertical; }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04121f;
+      border: none;
+    }
+
+    .secondary-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .booking-list { display: grid; gap: 12px; }
+
+    .booking-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255,255,255,0.03);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .booking-meta { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+
+    .remove-btn {
+      background: rgba(255, 93, 122, 0.16);
+      color: #ffdce4;
+      border: none;
+      width: auto;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <div class="card">
+        <div class="pill">✨ Aplikasi Booking Bebas</div>
+        <h1>Kelola pesanan Anda dengan cepat dan rapi</h1>
+        <p>Gunakan form di samping untuk menambahkan booking baru. Data tersimpan di browser Anda secara lokal, jadi tidak perlu database tambahan.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Buat Booking Baru</h3>
+        <form id="bookingForm">
+          <label for="name">Nama</label>
+          <input id="name" name="name" placeholder="Contoh: Budi" required />
+
+          <label for="service">Layanan</label>
+          <select id="service" name="service" required>
+            <option value="">Pilih layanan</option>
+            <option value="Ruang Meeting">Ruang Meeting</option>
+            <option value="Studio Foto">Studio Foto</option>
+            <option value="Kendaraan">Kendaraan</option>
+            <option value="Layanan Khusus">Layanan Khusus</option>
+          </select>
+
+          <label for="date">Tanggal</label>
+          <input id="date" name="date" type="date" required />
+
+          <label for="time">Jam</label>
+          <input id="time" name="time" type="time" required />
+
+          <label for="guest">Jumlah Orang</label>
+          <input id="guest" name="guest" type="number" min="1" value="1" required />
+
+          <label for="notes">Catatan</label>
+          <textarea id="notes" name="notes" placeholder="Tambahkan detail atau kebutuhan khusus"></textarea>
+
+          <button class="primary-btn" type="submit">Simpan Booking</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+        <h3 style="margin:0">Daftar Booking</h3>
+        <button class="secondary-btn" id="clearBtn" type="button">Hapus Semua</button>
+      </div>
+      <div id="bookingList" class="booking-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'booking-bebas-data';
+    const form = document.getElementById('bookingForm');
+    const list = document.getElementById('bookingList');
+    const clearBtn = document.getElementById('clearBtn');
+
+    let bookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+    function saveBookings() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+    }
+
+    function renderBookings() {
+      if (!bookings.length) {
+        list.innerHTML = '<div class="empty">Belum ada booking. Tambahkan booking pertama Anda.</div>';
+        return;
+      }
+
+      list.innerHTML = bookings
+        .slice()
+        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+        .map((item) => `
+          <div class="booking-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div>${item.service}</div>
+              <div class="booking-meta">${item.date} • ${item.time} • ${item.guest} orang</div>
+              ${item.notes ? `<div class="booking-meta">Catatan: ${item.notes}</div>` : ''}
+            </div>
+            <button class="remove-btn" data-id="${item.id}" type="button">Hapus</button>
+          </div>
+        `)
+        .join('');
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const booking = {
+        id: Date.now().toString(36),
+        name: data.get('name').toString().trim(),
+        service: data.get('service').toString(),
+        date: data.get('date').toString(),
+        time: data.get('time').toString(),
+        guest: data.get('guest').toString(),
+        notes: data.get('notes').toString().trim(),
+      };
+
+      if (!booking.name || !booking.service || !booking.date || !booking.time) {
+        alert('Lengkapi data yang wajib diisi terlebih dahulu.');
+        return;
+      }
+
+      bookings.push(booking);
+      saveBookings();
+      renderBookings();
+      form.reset();
+      document.getElementById('guest').value = '1';
+    });
+
+    list.addEventListener('click', (event) => {
+      const removeButton = event.target.closest('.remove-btn');
+      if (!removeButton) return;
+      const id = removeButton.dataset.id;
+      bookings = bookings.filter((item) => item.id !== id);
+      saveBookings();
+      renderBookings();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (!bookings.length) return;
+      if (confirm('Hapus semua booking?')) {
+        bookings = [];
+        saveBookings();
+        renderBookings();
+      }
+    });
+
+    renderBookings();
+  </script>
+</body>
+</html>
